@@ -7,7 +7,7 @@ const ConcertsPage = () => {
         <main className="w-full flex-1">
             <PageCover
                 title="Concerts"
-                subtitle="Live music, unforgettable moments"
+                subtitle="Stills in Rhythm."
                 imageSrc='/images/pagecovers/ConcertPageCover.jpg'
                 imageAlt='Concerts cover image'
             />

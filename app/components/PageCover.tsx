@@ -23,7 +23,7 @@ const PageCover = ({ title, subtitle, imageSrc, imageAlt }: PageCoverProps) => {
                 <p className="font-sans text-sm font-medium uppercase tracking-[0.2em] sm:text-base">
                     {title}
                 </p>
-                <h1 className="font-serif text-4xl leading-tight sm:text-5xl md:text-6xl lg:text-7xl">
+                <h1 className="font-serif text-4xl leading-tight sm:text-5xl italic md:text-6xl lg:text-7xl">
                     {subtitle}
                 </h1>
             </div>

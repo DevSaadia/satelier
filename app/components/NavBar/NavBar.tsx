@@ -8,8 +8,11 @@ import navLinks from "./navLinks";
 const NavBar = () => {
     const pathname = usePathname();
     const isHomePage = pathname === "/";
+    const hasPageCover = pathname === "/Photos/Concerts";
     const [hasScrolled, setHasScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const hasDarkBackground = hasScrolled || isMenuOpen;
+    const hasLightText = hasDarkBackground || isHomePage || pathname.startsWith("/Photos/Concerts");
 
     useEffect(() => {
         const handleScroll = () => setHasScrolled(window.scrollY > 0);
@@ -21,7 +24,7 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 text-white transition-colors duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${!isHomePage || hasScrolled || isMenuOpen ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
+        <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage || hasPageCover ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 transition-colors duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${hasLightText ? "text-white" : "text-stone-900"} ${hasDarkBackground ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
             <ul className="hidden flex-row items-center gap-6 md:flex lg:gap-9">
                 {navLinks.map((link) => (
                     <li key={link.href}>
@@ -29,14 +32,14 @@ const NavBar = () => {
                             href={link.href}
                             target={link.external ? "_blank" : undefined}
                             rel={link.external ? "noopener noreferrer" : undefined}
-                            className="rounded-sm py-2 hover:text-white/70"
+                            className="rounded-sm py-2 hover:opacity-70"
                         >
                             {link.name}
                         </a>
                     </li>
                 ))}
                 <li className="group relative">
-                    <a href="/Photos" className="rounded-sm py-2 hover:text-white/70">Photos</a>
+                    <a href="/Photos" className="rounded-sm py-2 hover:opacity-70">Photos</a>
                     <ul className="invisible absolute left-0 top-full min-w-max translate-y-2 bg-black/95 p-2 opacity-0 shadow-md transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         <li>
                             <a href="/Photos/Concerts" className="block rounded-sm px-3 py-2 hover:bg-white/10">
