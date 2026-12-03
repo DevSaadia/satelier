@@ -16,8 +16,7 @@ const CoverImage = ({ src, alt, title, date }: CoverImageProps) => {
                     alt={alt}
                     width={400}
                     height={300}
-                    quality={90}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized
                     className="block aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-18 pb-16 pt-16 text-white ">

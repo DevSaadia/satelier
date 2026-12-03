@@ -15,7 +15,7 @@ const PageCover = ({ title, subtitle, imageSrc, imageAlt }: PageCoverProps) => {
                 alt={imageAlt}
                 fill
                 priority
-                sizes="100vw"
+                unoptimized
                 className="object-cover"
             />
             <div className="absolute inset-0 bg-black/40" />
