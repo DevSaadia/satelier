@@ -1,6 +1,6 @@
 const Footer = () => {
     return (
-        <footer className="flex w-full flex-col items-center justify-between gap-5 bg-stone-800 px-5 py-7 text-center text-white sm:flex-row sm:px-8 sm:py-8 sm:text-left lg:px-12">
+        <footer className="flex w-full flex-col items-center justify-between gap-5 bg-stone-800 px-5 py-7 text-center text-white sm:flex-row sm:px-8 sm:py-8 sm:text-left lg:px-12 xl:px-16 2xl:px-20">
             <p className="text-sm sm:text-base">© 2026 Satelier</p>
             <a
                 href="https://saterlier.pixieset.com/contact"
