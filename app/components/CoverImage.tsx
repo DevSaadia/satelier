@@ -10,18 +10,20 @@ export type CoverImageProps = {
 const CoverImage = ({ src, alt, title, date }: CoverImageProps) => {
     return (
         <article className="group">
-            <div className="overflow-hidden rounded-lg">
+            <div className="relative overflow-hidden">
                 <Image
                     src={src}
                     alt={alt}
                     width={400}
                     height={300}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
+                    className="block aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
                 />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-18 pb-16 pt-16 text-white ">
+                    <h1 className="min-w-0 font-serif  font-semibold italic leading-tight text-2xl">{title}</h1>
+                    <p className="shrink-0 text-right text-xs sm:text-sm">{date}</p>
+                </div>
             </div>
-            <h2 className="mt-3 text-base font-semibold transition-colors group-hover:text-stone-600 sm:text-lg">{title}</h2>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{date}</p>
         </article>
     )
 }
