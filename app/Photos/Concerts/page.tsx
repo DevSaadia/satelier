@@ -1,6 +1,15 @@
+import type { Metadata } from 'next'
 import CoverGrid from '@/app/components/CoverGrid'
 import { concerts } from './concertsData'
 import PageCover from '@/app/components/PageCover'
+
+export const metadata: Metadata = {
+    title: 'Concert Photography by Satelier',
+    openGraph: {
+        title: 'Concert Photography by Satelier',
+        type: 'website',
+    },
+}
 
 const ConcertsPage = () => {
     return (
