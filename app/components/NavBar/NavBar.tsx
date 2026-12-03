@@ -8,11 +8,11 @@ import navLinks from "./navLinks";
 const NavBar = () => {
     const pathname = usePathname();
     const isHomePage = pathname === "/";
-    const hasPageCover = pathname === "/Photos/Concerts";
+    const hasPageCover = pathname === "/photos/concerts";
     const [hasScrolled, setHasScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const hasDarkBackground = hasScrolled || isMenuOpen;
-    const hasLightText = hasDarkBackground || isHomePage || pathname.startsWith("/Photos/Concerts");
+    const hasLightText = hasDarkBackground || isHomePage || pathname.startsWith("/photos/concerts");
 
     useEffect(() => {
         const handleScroll = () => setHasScrolled(window.scrollY > 0);
@@ -39,10 +39,10 @@ const NavBar = () => {
                     </li>
                 ))}
                 <li className="group relative">
-                    <a href="/Photos" className="rounded-sm py-2 hover:opacity-70">Photos</a>
+                    <a href="/photos" className="rounded-sm py-2 hover:opacity-70">Photos</a>
                     <ul className="invisible absolute left-0 top-full min-w-max translate-y-2 bg-black/95 p-2 opacity-0 shadow-md transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         <li>
-                            <a href="/Photos/Concerts" className="block rounded-sm px-3 py-2 hover:bg-white/10">
+                            <a href="/photos/concerts" className="block rounded-sm px-3 py-2 hover:bg-white/10">
                                 Concerts
                             </a>
                         </li>
@@ -98,12 +98,12 @@ const NavBar = () => {
                         </li>
                     ))}
                     <li>
-                        <a href="/Photos" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 hover:text-white/70">
+                        <a href="/photos" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 hover:text-white/70">
                             Photos
                         </a>
                         <ul className="mt-3 border-l border-white/40 pl-4">
                             <li>
-                                <a href="/Photos/Concerts" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 text-white/80 hover:text-white">
+                                <a href="/photos/concerts" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 text-white/80 hover:text-white">
                                     Concerts
                                 </a>
                             </li>
