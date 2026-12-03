@@ -22,7 +22,13 @@ const NavBar = () => {
             <ul className="hidden flex-row items-center gap-6 md:flex">
                 {navLinks.map((link) => (
                     <li key={link.href}>
-                        <a href={link.href}>{link.name}</a>
+                        <a
+                            href={link.href}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noopener noreferrer" : undefined}
+                        >
+                            {link.name}
+                        </a>
                     </li>
                 ))}
                 <li className="group relative">
@@ -71,7 +77,12 @@ const NavBar = () => {
                 >
                     {navLinks.map((link) => (
                         <li key={link.href}>
-                            <a href={link.href} onClick={() => setIsMenuOpen(false)}>
+                            <a
+                                href={link.href}
+                                target={link.external ? "_blank" : undefined}
+                                rel={link.external ? "noopener noreferrer" : undefined}
+                                onClick={() => setIsMenuOpen(false)}
+                            >
                                 {link.name}
                             </a>
                         </li>
