@@ -1,5 +1,4 @@
 import CoverGrid from '@/app/components/CoverGrid'
-import React from 'react'
 
 const concerts = [
     {
@@ -22,13 +21,14 @@ const concerts = [
     },
 ]
 
-const page = () => {
+const ConcertsPage = () => {
     return (
-        <main className="mx-auto w-full max-w-6xl px-6 py-12">
-            <h1 className="mb-8 text-3xl font-bold">Concert Photos</h1>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Gallery</p>
+            <h1 className="mb-8 mt-3 font-serif text-4xl sm:mb-10 sm:text-5xl">Concert Photos</h1>
             <CoverGrid covers={concerts} />
         </main>
     )
 }
 
-export default page
+export default ConcertsPage

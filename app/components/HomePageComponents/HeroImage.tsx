@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const HeroImage = () => {
     return (
-        <section className="relative h-screen w-full">
+        <section className="relative h-[82svh] min-h-[32rem] max-h-[60rem] w-full md:h-screen">
             <Image
                 src="/images/hero_image.jpg"
                 alt="Hero"
@@ -10,9 +10,9 @@ const HeroImage = () => {
                 className="object-cover"
             />
             <div className="absolute inset-0 bg-black/30" />
-            <h4 className="absolute inset-0 z-10 flex items-center justify-center px-6 text-center font-serif text-5xl text-white md:text-7xl italic">
+            <h1 className="absolute inset-0 z-10 mx-auto flex max-w-5xl items-center justify-center px-5 text-center font-serif text-4xl leading-tight text-white italic sm:px-8 sm:text-5xl md:text-7xl">
                 Photographs that let you relive the moment.
-            </h4>
+            </h1>
         </section>
     )
 }

@@ -1,5 +1,3 @@
-import React from 'react'
-
 export type quoteProps = {
     quote: string;
     author: string;
@@ -7,10 +5,12 @@ export type quoteProps = {
 
 const Quote = (props: quoteProps) => {
     return (
-        <div className="flex flex-col items-center justify-center text-center w-full py-20 ">
-            <h1 className="font-serif text-4xl font-normal sm:text-5xl">{props.quote}</h1>
-            <p className="text-lg font-semibold">{props.author}</p>
-        </div>
+        <section className="flex w-full flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20 lg:py-28">
+            <blockquote className="max-w-4xl font-serif text-3xl font-normal leading-snug sm:text-4xl lg:text-5xl">
+                {props.quote}
+            </blockquote>
+            <p className="mt-5 text-sm font-semibold tracking-wide sm:text-base">{props.author}</p>
+        </section>
     )
 }
 

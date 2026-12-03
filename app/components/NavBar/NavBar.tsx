@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import navLinks from "./navLinks";
 
 const NavBar = () => {
+    const pathname = usePathname();
+    const isHomePage = pathname === "/";
     const [hasScrolled, setHasScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -18,24 +21,27 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className={`sticky inset-x-0 top-0 z-20 -mb-20.5 flex h-20.5 items-center justify-between px-4 text-white transition-colors duration-300 sm:px-6 ${hasScrolled || isMenuOpen ? "bg-black" : "bg-transparent"}`}>
-            <ul className="hidden flex-row items-center gap-6 md:flex">
+        <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 text-white transition-colors duration-300 sm:px-6 lg:px-10 ${!isHomePage || hasScrolled || isMenuOpen ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
+            <ul className="hidden flex-row items-center gap-6 md:flex lg:gap-9">
                 {navLinks.map((link) => (
                     <li key={link.href}>
                         <a
                             href={link.href}
                             target={link.external ? "_blank" : undefined}
                             rel={link.external ? "noopener noreferrer" : undefined}
+                            className="rounded-sm py-2 hover:text-white/70"
                         >
                             {link.name}
                         </a>
                     </li>
                 ))}
                 <li className="group relative">
-                    <a href="/Photos">Photos</a>
-                    <ul className="absolute left-0 top-full hidden min-w-max bg-black/95 p-2 shadow-md group-hover:block group-focus-within:block">
+                    <a href="/Photos" className="rounded-sm py-2 hover:text-white/70">Photos</a>
+                    <ul className="invisible absolute left-0 top-full min-w-max translate-y-2 bg-black/95 p-2 opacity-0 shadow-md transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                         <li>
-                            <a href="/Photos/Concerts">Concerts</a>
+                            <a href="/Photos/Concerts" className="block rounded-sm px-3 py-2 hover:bg-white/10">
+                                Concerts
+                            </a>
                         </li>
                     </ul>
                 </li>
@@ -45,11 +51,11 @@ const NavBar = () => {
                 alt="Logo"
                 width={50}
                 height={50}
-                className="order-last h-auto w-auto"
+                className="order-last h-auto w-10 sm:w-12"
             />
             <button
                 type="button"
-                className="order-first flex min-h-11 min-w-11 items-center justify-center rounded-md md:hidden"
+                className="order-first flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-white/10 active:scale-95 md:hidden"
                 aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-navigation"
@@ -73,7 +79,7 @@ const NavBar = () => {
             {isMenuOpen && (
                 <ul
                     id="mobile-navigation"
-                    className="absolute left-0 right-0 top-full flex flex-col gap-5 bg-black/95 px-6 py-5 md:hidden"
+                    className="absolute left-0 right-0 top-full flex flex-col gap-5 bg-black/95 px-5 py-5 shadow-lg backdrop-blur-md sm:px-6 md:hidden"
                 >
                     {navLinks.map((link) => (
                         <li key={link.href}>
@@ -82,18 +88,19 @@ const NavBar = () => {
                                 target={link.external ? "_blank" : undefined}
                                 rel={link.external ? "noopener noreferrer" : undefined}
                                 onClick={() => setIsMenuOpen(false)}
+                                className="inline-block py-1 hover:text-white/70"
                             >
                                 {link.name}
                             </a>
                         </li>
                     ))}
                     <li>
-                        <a href="/Photos" onClick={() => setIsMenuOpen(false)}>
+                        <a href="/Photos" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 hover:text-white/70">
                             Photos
                         </a>
                         <ul className="mt-3 border-l border-white/40 pl-4">
                             <li>
-                                <a href="/Photos/Concerts" onClick={() => setIsMenuOpen(false)}>
+                                <a href="/Photos/Concerts" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 text-white/80 hover:text-white">
                                     Concerts
                                 </a>
                             </li>
