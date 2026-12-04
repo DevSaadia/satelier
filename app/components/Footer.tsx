@@ -1,7 +1,10 @@
 const Footer = () => {
     return (
-        <footer className="flex w-full flex-col items-center justify-between gap-5 bg-stone-800 px-5 py-7 text-center text-white sm:flex-row sm:px-8 sm:py-8 sm:text-left lg:px-12 xl:px-16 2xl:px-20">
-            <p className="text-sm sm:text-base">© 2026 Satelier</p>
+        <footer className="flex w-full flex-col items-center justify-between gap-5 bg-zinc-800 px-5 py-7 text-center text-white sm:flex-row sm:px-8 sm:py-8 sm:text-left lg:px-12 xl:px-16 2xl:px-20">
+            <div>
+                <p className="text-sm sm:text-base">© 2026 Satelier</p>
+                {/* <p className="text-sm sm:text-sm">Website made with ❤️</p> */}
+            </div>
             <a
                 href="https://satelier.mypixieset.com"
                 target="_blank"
