@@ -26,7 +26,7 @@ const NavBar = () => {
     return (
         <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage || hasPageCover ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 transition-colors duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${hasLightText ? "text-white" : "text-stone-900"} ${hasDarkBackground ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
             <ul className="hidden flex-row items-center gap-6 md:flex lg:gap-9">
-                {navLinks.map((link) => (
+                {navLinks.filter((link) => link.name !== "Contact").map((link) => (
                     <li key={link.href}>
                         <a
                             href={link.href}
@@ -48,6 +48,18 @@ const NavBar = () => {
                         </li>
                     </ul>
                 </li>
+                {navLinks.filter((link) => link.name === "Contact").map((link) => (
+                    <li key={link.href}>
+                        <a
+                            href={link.href}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noopener noreferrer" : undefined}
+                            className="rounded-sm py-2 hover:opacity-70"
+                        >
+                            {link.name}
+                        </a>
+                    </li>
+                ))}
             </ul>
             <Image
                 src="/images/seen.png"
@@ -84,7 +96,7 @@ const NavBar = () => {
                     id="mobile-navigation"
                     className="absolute left-0 right-0 top-full flex flex-col gap-5 bg-black/95 px-5 py-5 shadow-lg backdrop-blur-md sm:px-6 md:hidden"
                 >
-                    {navLinks.map((link) => (
+                    {navLinks.filter((link) => link.name !== "Contact").map((link) => (
                         <li key={link.href}>
                             <a
                                 href={link.href}
@@ -109,6 +121,19 @@ const NavBar = () => {
                             </li>
                         </ul>
                     </li>
+                    {navLinks.filter((link) => link.name === "Contact").map((link) => (
+                        <li key={link.href}>
+                            <a
+                                href={link.href}
+                                target={link.external ? "_blank" : undefined}
+                                rel={link.external ? "noopener noreferrer" : undefined}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="inline-block py-1 hover:text-white/70"
+                            >
+                                {link.name}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             )}
         </nav>
