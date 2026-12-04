@@ -7,7 +7,9 @@ const HeroImage = () => {
                 src="/images/hero_image.jpg"
                 alt="Hero"
                 fill
-                unoptimized
+                preload
+                quality={90}
+                sizes="100vw"
                 className="object-cover"
             />
             <div className="absolute inset-0 bg-black/30" />
