@@ -1,4 +1,7 @@
 import PageCover from "@/app/components/PageCover";
+import BentoGrid from "@/app/components/BentoGrid";
+import { weddingImages } from "./weddingImages";
+
 export default function WeddingsPage() {
     return (
         <main className="w-full flex-1">
@@ -8,10 +11,7 @@ export default function WeddingsPage() {
                 imageSrc='/images/pagecovers/WeddingsPageCover.jpg'
                 imageAlt='Weddings cover image'
             />
-            *page under construction*
-            {/* <div className="mx-auto w-full">
-                <CoverGrid covers={eventsData} />
-            </div> */}
+            <BentoGrid images={weddingImages} label="Wedding gallery" />
         </main>
     );
 }
