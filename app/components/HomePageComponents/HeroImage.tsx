@@ -4,7 +4,7 @@ const HeroImage = () => {
     return (
         <section className="relative h-[82svh] min-h-[32rem] max-h-[60rem] w-full md:h-screen">
             <Image
-                src="/images/hero_image.jpg"
+                src="/images/DSC01919.jpg"
                 alt="Hero"
                 fill
                 preload
