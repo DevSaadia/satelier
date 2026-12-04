@@ -2,18 +2,6 @@ import type { BentoGridImage } from "../components/BentoGrid";
 
 export const workImages: BentoGridImage[] = [
   {
-    src: "/images/worksgallery/works1.jpg",
-    alt: "Portfolio photograph 1",
-    width: 3449,
-    height: 4311,
-  },
-  {
-    src: "/images/worksgallery/works2.jpg",
-    alt: "Portfolio photograph 2",
-    width: 4672,
-    height: 7008,
-  },
-  {
     src: "/images/worksgallery/works3.jpg",
     alt: "Portfolio photograph 3",
     width: 2463,
@@ -32,18 +20,6 @@ export const workImages: BentoGridImage[] = [
     height: 5000,
   },
   {
-    src: "/images/worksgallery/works6.jpg",
-    alt: "Portfolio photograph 6",
-    width: 2480,
-    height: 3720,
-  },
-  {
-    src: "/images/worksgallery/works7.jpg",
-    alt: "Portfolio photograph 7",
-    width: 3655,
-    height: 5482,
-  },
-  {
     src: "/images/worksgallery/works8.jpg",
     alt: "Portfolio photograph 8",
     width: 3661,
@@ -55,12 +31,7 @@ export const workImages: BentoGridImage[] = [
     width: 3918,
     height: 4898,
   },
-  {
-    src: "/images/worksgallery/works10.jpg",
-    alt: "Portfolio photograph 10",
-    width: 2552,
-    height: 3403,
-  },
+
   {
     src: "/images/worksgallery/works11.jpg",
     alt: "Portfolio photograph 11",
@@ -122,28 +93,10 @@ export const workImages: BentoGridImage[] = [
     height: 5825,
   },
   {
-    src: "/images/worksgallery/works21.jpg",
-    alt: "Portfolio photograph 21",
-    width: 4592,
-    height: 5740,
-  },
-  {
     src: "/images/worksgallery/works22.jpg",
     alt: "Portfolio photograph 22",
     width: 4672,
     height: 5840,
-  },
-  {
-    src: "/images/worksgallery/works23.jpg",
-    alt: "Portfolio photograph 23",
-    width: 2535,
-    height: 3169,
-  },
-  {
-    src: "/images/worksgallery/works24.jpg",
-    alt: "Portfolio photograph 24",
-    width: 2296,
-    height: 2870,
   },
   {
     src: "/images/worksgallery/works25.jpg",
@@ -156,12 +109,6 @@ export const workImages: BentoGridImage[] = [
     alt: "Portfolio photograph 26",
     width: 2670,
     height: 3560,
-  },
-  {
-    src: "/images/worksgallery/works27.jpg",
-    alt: "Portfolio photograph 27",
-    width: 6764,
-    height: 4509,
   },
   {
     src: "/images/worksgallery/works28.jpg",
@@ -192,18 +139,6 @@ export const workImages: BentoGridImage[] = [
     alt: "Portfolio photograph 32",
     width: 3486,
     height: 4358,
-  },
-  {
-    src: "/images/worksgallery/works33.jpg",
-    alt: "Portfolio photograph 33",
-    width: 4009,
-    height: 5011,
-  },
-  {
-    src: "/images/worksgallery/works34.jpg",
-    alt: "Portfolio photograph 34",
-    width: 4672,
-    height: 5840,
   },
   {
     src: "/images/worksgallery/works35.jpg",
