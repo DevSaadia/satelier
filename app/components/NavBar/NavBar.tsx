@@ -15,11 +15,15 @@ const photoLinks = [
 const NavBar = () => {
     const pathname = usePathname();
     const isHomePage = pathname === "/";
-    const hasPageCover = pathname === "/photos/concerts";
+    const hasPageCover = [
+        "/photos/concerts",
+        "/photos/events",
+        "/photos/weddings",
+    ].includes(pathname);
     const [hasScrolled, setHasScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const hasDarkBackground = hasScrolled || isMenuOpen;
-    const hasLightText = hasDarkBackground || isHomePage || pathname.startsWith("/photos/concerts");
+    const hasLightText = hasDarkBackground || isHomePage || hasPageCover;
 
     useEffect(() => {
         const handleScroll = () => setHasScrolled(window.scrollY > 0);
@@ -31,7 +35,7 @@ const NavBar = () => {
     }, []);
 
     return (
-        <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage || hasPageCover ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 transition-colors duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${hasLightText ? "text-white" : "text-stone-900"} ${hasDarkBackground ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
+        <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage || hasPageCover ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 transition-colors delay-150 duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${hasLightText ? "text-white" : "text-stone-900"} ${hasDarkBackground ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
             <ul className="hidden flex-row items-center gap-6 md:flex lg:gap-9">
                 {navLinks.filter((link) => link.name !== "Contact").map((link) => (
                     <li key={link.href}>
