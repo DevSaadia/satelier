@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/videos/FallThroughMyEyes.mp4
 
 # misc
 .DS_Store
