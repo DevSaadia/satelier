@@ -31,13 +31,6 @@ export const workImages: BentoGridImage[] = [
     width: 3918,
     height: 4898,
   },
-
-  {
-    src: "/images/worksgallery/works11.jpg",
-    alt: "Portfolio photograph 11",
-    width: 2290,
-    height: 3053,
-  },
   {
     src: "/images/worksgallery/works12.jpg",
     alt: "Portfolio photograph 12",
