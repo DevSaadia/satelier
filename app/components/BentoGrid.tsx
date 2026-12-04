@@ -10,15 +10,16 @@ export type BentoGridImage = {
 type BentoGridProps = {
     images: BentoGridImage[];
     label?: string;
+    columns?: 3 | 4;
 };
 
-export default function BentoGrid({ images, label = "Works gallery" }: BentoGridProps) {
+export default function BentoGrid({ images, label = "Works gallery", columns = 3 }: BentoGridProps) {
     return (
         <section
             aria-label={label}
             className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 sm:pb-20 lg:px-12 xl:px-16"
         >
-            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
+            <div className={`columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5 ${columns === 4 ? "2xl:columns-4" : ""}`}>
                 {images.map(({ src, alt, width, height }) => (
                     <figure
                         key={src}
@@ -30,7 +31,7 @@ export default function BentoGrid({ images, label = "Works gallery" }: BentoGrid
                             width={width}
                             height={height}
                             quality={90}
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            sizes={`${columns === 4 ? "(min-width: 1536px) 25vw, " : ""}(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw`}
                             className="h-auto w-full transition duration-500 group-hover:brightness-90 motion-reduce:transition-none"
                         />
                     </figure>

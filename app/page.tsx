@@ -10,7 +10,7 @@ export default function Home() {
       <main className="w-full flex-1">
         <HeroImage />
         <Quote {...quoteData} />
-        <BentoGrid images={workImages} />
+        <BentoGrid images={workImages} columns={4} />
       </main>
     </>
   );
