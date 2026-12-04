@@ -1,8 +1,17 @@
+import PageCover from "@/app/components/PageCover";
 export default function WeddingsPage() {
     return (
-        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 xl:px-16 2xl:px-20">
-            <h1 className="font-serif text-4xl sm:text-5xl">Weddings</h1>
-            <p className="mt-4 text-sm text-stone-600 sm:text-base">Under construction</p>
+        <main className="w-full flex-1">
+            <PageCover
+                title="Weddings"
+                subtitle="And We Created you in Pairs. (78:8)"
+                imageSrc='/images/pagecovers/WeddingsPageCover.jpg'
+                imageAlt='Weddings cover image'
+            />
+            *page under construction*
+            {/* <div className="mx-auto w-full">
+                <CoverGrid covers={eventsData} />
+            </div> */}
         </main>
     );
 }
