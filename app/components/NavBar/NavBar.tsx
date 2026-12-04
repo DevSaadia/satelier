@@ -16,6 +16,7 @@ const NavBar = () => {
     ].includes(pathname);
     const [hasScrolled, setHasScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isPhotosOpen, setIsPhotosOpen] = useState(false);
     const hasDarkBackground = hasScrolled || isMenuOpen;
     const hasLightText = hasDarkBackground || isHomePage || hasPageCover;
 
@@ -32,14 +33,51 @@ const NavBar = () => {
         <nav className={`sticky inset-x-0 top-0 z-20 ${isHomePage || hasPageCover ? "-mb-20.5" : ""} flex h-20.5 items-center justify-between px-4 transition-colors delay-150 duration-300 sm:px-6 lg:px-10 xl:px-16 2xl:px-20 ${hasLightText ? "text-white" : "text-stone-900"} ${hasDarkBackground ? "bg-black/95 backdrop-blur-md" : "bg-transparent"}`}>
             <ul className="hidden flex-row items-center gap-6 md:flex lg:gap-9">
                 {navLinks.map((item) => (
-                    <li key={item.name} className={"items" in item ? "group relative" : undefined}>
+                    <li
+                        key={item.name}
+                        className={"items" in item ? "group relative" : undefined}
+                        onPointerEnter={(event) => {
+                            if ("items" in item && event.pointerType === "mouse") {
+                                setIsPhotosOpen(true);
+                            }
+                        }}
+                        onPointerLeave={(event) => {
+                            if ("items" in item && event.pointerType === "mouse") {
+                                setIsPhotosOpen(false);
+                            }
+                        }}
+                        onKeyDown={(event) => {
+                            if ("items" in item && event.key === "Escape") {
+                                setIsPhotosOpen(false);
+                            }
+                        }}
+                    >
                         {"items" in item ? (
                             <>
-                                <span className="cursor-default rounded-sm py-2">{item.name}</span>
-                                <ul className="invisible absolute left-0 top-full min-w-max translate-y-2 bg-black/95 p-2 opacity-0 shadow-md transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                                <button
+                                    type="button"
+                                    aria-expanded={isPhotosOpen}
+                                    aria-controls="photos-dropdown"
+                                    onClick={() => setIsPhotosOpen((open) => !open)}
+                                    className="rounded-sm py-2 hover:opacity-70"
+                                >
+                                    {item.name}
+                                </button>
+                                <ul
+                                    id="photos-dropdown"
+                                    className={`absolute left-0 top-full min-w-max bg-black/95 p-2 shadow-md transition duration-200 ${
+                                        isPhotosOpen
+                                            ? "visible translate-y-0 opacity-100"
+                                            : "invisible translate-y-2 opacity-0"
+                                    }`}
+                                >
                                     {item.items.map((child) => (
                                         <li key={child.href}>
-                                            <a href={child.href} className="block rounded-sm px-3 py-2 hover:bg-white/10">
+                                            <a
+                                                href={child.href}
+                                                onClick={() => setIsPhotosOpen(false)}
+                                                className="block rounded-sm px-3 py-2 hover:bg-white/10"
+                                            >
                                                 {child.name}
                                             </a>
                                         </li>
