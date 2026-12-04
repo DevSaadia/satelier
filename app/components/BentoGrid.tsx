@@ -44,13 +44,13 @@ export default function BentoGrid() {
     return (
         <section
             aria-label="Works gallery"
-            className="mx-auto w-full max-w-[1600px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-12 xl:px-16"
+            className="mx-auto w-full max-w-[1600px] px-5 py-16 sm:px-8 sm:pb-20 lg:px-12 xl:px-16"
         >
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
                 {workImages.map(({ src, width, height }, index) => (
                     <figure
                         key={src}
-                        className="group mb-4 break-inside-avoid overflow-hidden rounded-sm bg-stone-100 lg:mb-5"
+                        className="group mb-4 break-inside-avoid overflow-hidden  bg-stone-100 lg:mb-5"
                     >
                         <Image
                             src={src}
