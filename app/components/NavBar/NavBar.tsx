@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import navLinks from "./navLinks";
 
+const photoLinks = [
+    { name: "Concerts", href: "/photos/concerts" },
+    { name: "Events", href: "/photos/events" },
+    { name: "Weddings", href: "/photos/weddings" },
+    { name: "Portraiture", href: "/photos/portraiture" },
+];
+
 const NavBar = () => {
     const pathname = usePathname();
     const isHomePage = pathname === "/";
@@ -41,11 +48,13 @@ const NavBar = () => {
                 <li className="group relative">
                     <span className="cursor-default rounded-sm py-2">Photos</span>
                     <ul className="invisible absolute left-0 top-full min-w-max translate-y-2 bg-black/95 p-2 opacity-0 shadow-md transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                        <li>
-                            <a href="/photos/concerts" className="block rounded-sm px-3 py-2 hover:bg-white/10">
-                                Concerts
-                            </a>
-                        </li>
+                        {photoLinks.map((link) => (
+                            <li key={link.href}>
+                                <a href={link.href} className="block rounded-sm px-3 py-2 hover:bg-white/10">
+                                    {link.name}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </li>
                 {navLinks.filter((link) => link.name === "Contact").map((link) => (
@@ -114,11 +123,13 @@ const NavBar = () => {
                             Photos
                         </span>
                         <ul className="mt-3 border-l border-white/40 pl-4">
-                            <li>
-                                <a href="/photos/concerts" onClick={() => setIsMenuOpen(false)} className="inline-block py-1 text-white/80 hover:text-white">
-                                    Concerts
-                                </a>
-                            </li>
+                            {photoLinks.map((link) => (
+                                <li key={link.href}>
+                                    <a href={link.href} onClick={() => setIsMenuOpen(false)} className="inline-block py-1 text-white/80 hover:text-white">
+                                        {link.name}
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </li>
                     {navLinks.filter((link) => link.name === "Contact").map((link) => (

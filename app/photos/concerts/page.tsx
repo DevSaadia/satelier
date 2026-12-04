@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import CoverGrid from '@/app/components/CoverGrid'
-import { concerts } from '@/app/photos/concerts/concertsData'
+import { concerts } from './concertsData'
 import PageCover from '@/app/components/PageCover'
 
 export const metadata: Metadata = {
